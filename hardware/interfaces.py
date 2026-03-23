@@ -2,19 +2,27 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 
-from app.types import MotionCommand, PumpCommand, SensorSnapshot
+from app.types import MotionProgress, MotionRequest, PumpCommand, RawSensorFrame
 
 
 class SensorSystem(ABC):
     @abstractmethod
-    def read(self) -> SensorSnapshot:
-        """Return the latest aggregated sensor snapshot."""
+    def read_raw(self) -> RawSensorFrame:
+        """Return the latest raw hardware sensor frame."""
 
 
-class MotorController(ABC):
+class DriveBase(ABC):
     @abstractmethod
-    def execute(self, command: MotionCommand) -> None:
-        """Execute a motion command."""
+    def submit(self, request: MotionRequest) -> None:
+        """Submit a motion request to the drive base."""
+
+    @abstractmethod
+    def stop(self) -> None:
+        """Stop any active drive motion immediately."""
+
+    @abstractmethod
+    def status(self) -> MotionProgress:
+        """Return current drive progress."""
 
 
 class PumpController(ABC):

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from app.types import CommandType, MotionCommand, PumpCommand
+from app.types import CommandType, MotionCommand, MotionRequest, PumpCommand
 
 
 def no_op_motion() -> MotionCommand:
@@ -31,6 +31,26 @@ def pump_on() -> PumpCommand:
 
 def pump_off() -> PumpCommand:
     return PumpCommand(enabled=False)
+
+
+def build_motion_request(command: MotionCommand, request_id: int) -> MotionRequest | None:
+    defaults = {
+        CommandType.MOVE_FORWARD: (3, 6),
+        CommandType.TURN_LEFT: (2, 5),
+        CommandType.TURN_RIGHT: (2, 5),
+    }
+    timings = defaults.get(command.command_type)
+    if timings is None:
+        return None
+
+    expected_ticks, timeout_ticks = timings
+    return MotionRequest(
+        request_id=request_id,
+        command_type=command.command_type,
+        label=command.label,
+        expected_ticks=expected_ticks,
+        timeout_ticks=timeout_ticks,
+    )
 
 
 @dataclass(frozen=True)

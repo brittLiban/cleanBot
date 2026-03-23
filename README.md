@@ -13,19 +13,40 @@ KitchenBot is a modular Python robotics foundation for countertop cleaning. Phas
 
 ## Requirements
 
-- Python 3.11+
+- Python 3.12 recommended on Windows
 - `pygame`
 
 ## Install
+
+KitchenBot's simulator currently depends on `pygame`, and `pygame` has reliable Windows wheels for Python 3.12. Python 3.14 currently falls back to a source build and is not the right setup for this repo.
 
 ```bash
 pip install -r requirements.txt
 ```
 
+For the stable Windows workflow, use the included PowerShell setup script:
+
+```powershell
+.\scripts\setup.ps1
+```
+
+That script:
+
+- requires Python 3.12 to be installed
+- creates `.venv`
+- upgrades `pip`
+- installs `requirements.txt`
+
 ## Run
 
 ```bash
 python main.py
+```
+
+Or run through the helper script:
+
+```powershell
+.\scripts\run.ps1
 ```
 
 The simulator opens a window showing:

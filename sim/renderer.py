@@ -106,9 +106,12 @@ class SimulationRenderer:
             f"Coverage: {status.coverage_percent:.1f}%",
             f"Pose: ({status.pose.x}, {status.pose.y}) {status.pose.heading.name}",
             f"Pump: {'ON' if status.pump_enabled else 'OFF'}",
+            f"Motion: {status.motion_progress.summary}",
+            f"Safety: {status.safety_status.name}",
+            f"Fault: {status.active_fault.code.name if status.active_fault else 'NONE'}",
         ]
 
         for index, text in enumerate(lines):
             font = self._font if index < 3 else self._small_font
             surface = font.render(text, True, self._config.text_color)
-            self._screen.blit(surface, (12, self._grid_height_px + 12 + (index * 20)))
+            self._screen.blit(surface, (12, self._grid_height_px + 8 + (index * 16)))

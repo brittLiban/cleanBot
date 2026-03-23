@@ -1,5 +1,5 @@
 """Hardware abstractions for sensors and actuators."""
 
-from .interfaces import MotorController, PumpController, SensorSystem
+from .interfaces import DriveBase, PumpController, SensorSystem
 
-__all__ = ["MotorController", "PumpController", "SensorSystem"]
+__all__ = ["DriveBase", "PumpController", "SensorSystem"]

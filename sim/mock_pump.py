@@ -11,4 +11,3 @@ class MockPumpController(PumpController):
 
     def execute(self, command: PumpCommand) -> None:
         self._world.set_pump(command.enabled)
-        self._world.mark_current_cell_if_cleaning()
